@@ -1,0 +1,574 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant shower (&:where([data-sky^='shower'] *));
+
+/**
+ * NOTE: the hero has four layouts. `duo`: its text and its menu constellation sit
+ * side by side, on a wide screen or a smaller one held on its side (a tablet, an open
+ * folding phone). `stack`: an upright tablet tall enough for the sky, the text and
+ * the constellation in one screen. `low`: a phone held on its side. None of them: an
+ * upright phone, where the sky and the text fill the first screen and the
+ * constellation follows.
+ */
+@custom-variant duo {
+  @media (width >= 71rem), ((width >= 44rem) and (aspect-ratio >= 5/4)) {
+    @slot;
+  }
+}
+
+@custom-variant stack {
+  @media (width >= 40rem) and (width < 71rem) and (height >= 56rem) and (aspect-ratio < 5/4) {
+    @slot;
+  }
+}
+
+/**
+ * NOTE: a phone held on its side is the one screen that is both wide for its height
+ * (3:2 or more) and short (500px or less; the tallest phones are about 480px across,
+ * the smallest tablets about 600px). The width floor leaves out small windows too
+ * narrow for two columns. Declared last so it wins over `duo`, which also matches.
+ */
+@custom-variant low {
+  @media (aspect-ratio >= 3/2) and (height <= 31.25rem) and (width >= 34rem) {
+    @slot;
+  }
+}
+
+/* NOTE: registered so the browser can animate them; an unregistered property only flips */
+@property --reveal-radius {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --plate-reveal {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --lens-radius {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@theme inline {
+  --font-display: 'Bodoni Moda Variable', 'Didot', 'Bodoni 72', Georgia, serif;
+  --font-sans: 'Figtree Variable', 'Avenir Next', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --font-script: 'Italianno', 'Snell Roundhand', cursive;
+
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-line: color-mix(in srgb, var(--ink) 16%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--ink) 30%, transparent);
+
+  --spacing-gutter: var(--gutter);
+
+  /**
+   * NOTE: the name follows the screen's width, held back by its height so a short
+   * screen keeps room for the rest of the hero.
+   */
+  --text-display: clamp(2.875rem, min(8.4vw, 15svh), 7.75rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.015em;
+  --text-statement: clamp(1.625rem, 2.6vw, 2.25rem);
+  --text-statement--line-height: 1.28;
+  --text-contact: clamp(1.125rem, 0.9rem + 1.05vw, 1.875rem);
+  --text-contact--line-height: 1.3;
+  --text-contact--letter-spacing: -0.01em;
+
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-draw-in: draw 1.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+  --animate-fade-in: fade 0.8s ease-out both;
+  --animate-join: draw 0.5s ease-out both;
+  --animate-twinkle: twinkle 7s ease-in-out infinite alternate;
+  --animate-blink: blink var(--blink-duration, 4s) ease-in-out var(--blink-delay, 0s) infinite;
+  --animate-sky-drift: sky-drift var(--drift-period, 480s) linear infinite;
+  --animate-meteor: meteor var(--meteor-period, 29s) linear var(--meteor-delay, 0s) infinite;
+  --animate-meteor-once: meteor-once 0.9s ease-in var(--meteor-delay, 0s) both;
+  --animate-satellite: satellite 97s linear infinite;
+  --animate-pulsar: pulsar 1.337s linear infinite;
+  --animate-iridesce: iridesce 2s ease-in-out infinite alternate var(--iridesce-state, paused);
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 1.25rem;
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes twinkle {
+    from {
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0.1;
+      scale: 0.6;
+    }
+  }
+
+  @keyframes sky-drift {
+    to {
+      translate: -100vw 0;
+    }
+  }
+
+  /* NOTE: the streak takes the first 2.6% of its period; the rest is the wait for the next one */
+  @keyframes meteor {
+    0% {
+      opacity: 0;
+      transform: rotate(var(--meteor-angle)) translateX(0);
+    }
+
+    0.5% {
+      opacity: 1;
+    }
+
+    2.6%,
+    100% {
+      opacity: 0;
+      transform: rotate(var(--meteor-angle)) translateX(var(--meteor-travel));
+    }
+  }
+
+  @keyframes meteor-once {
+    0% {
+      opacity: 0;
+      transform: rotate(var(--meteor-angle)) translateX(0);
+    }
+
+    15% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: rotate(var(--meteor-angle)) translateX(var(--meteor-travel));
+    }
+  }
+
+  @keyframes satellite {
+    0% {
+      opacity: 0;
+      translate: -4vw 64lvh;
+    }
+
+    2%,
+    40% {
+      opacity: 0.8;
+    }
+
+    42%,
+    100% {
+      opacity: 0;
+      translate: 104vw 12lvh;
+    }
+  }
+
+  @keyframes iridesce {
+    from {
+      filter: hue-rotate(-20deg);
+    }
+
+    to {
+      filter: hue-rotate(20deg);
+    }
+  }
+
+  @keyframes pulsar {
+    0%,
+    14% {
+      opacity: 1;
+    }
+
+    22%,
+    100% {
+      opacity: 0.2;
+    }
+  }
+}
+
+/**
+ * NOTE: the page draws under a phone's notch, rounded corners and home bar, so the
+ * sky reaches every edge. `--safe-*` is what the phone reserves at each edge (nothing
+ * on a desktop); everything that holds content adds it to its own padding.
+ */
+:root {
+  --gutter: clamp(1.5rem, 5.5vw, 5rem);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+:root {
+  --ground: #f2f3f1;
+  --ink: #12141a;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --ground: #0a0c11;
+    --ink: #e8e9ec;
+    color-scheme: dark;
+  }
+}
+
+[data-theme='dark'] {
+  --ground: #0a0c11;
+  --ink: #e8e9ec;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: calc(5rem + var(--safe-top));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  ::selection {
+    background-color: var(--ink);
+    color: var(--ground);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* NOTE: a section focused by script after an eased jump is not a control */
+  [tabindex='-1']:focus-visible {
+    outline: none;
+  }
+
+  html[data-cursor='on'],
+  html[data-cursor='on'] * {
+    cursor: none !important;
+  }
+}
+
+/* NOTE: the theme switch draws its own reveal, so the default cross-fade is off */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/**
+ * NOTE: the new theme spreads from a point as a crisp circle. The script sets where
+ * it starts and a final radius just past the farthest corner. The curve never slows
+ * to a stop, so the edge is still moving when it leaves the screen.
+ */
+html[data-reveal]::view-transition-new(root) {
+  mask-image: radial-gradient(
+    circle at var(--reveal-x) var(--reveal-y),
+    #000 calc(var(--reveal-radius) - 1px),
+    transparent var(--reveal-radius)
+  );
+  animation: theme-reveal 0.85s cubic-bezier(0.5, 0, 0.8, 0.85) both;
+}
+
+@keyframes theme-reveal {
+  from {
+    --reveal-radius: 0px;
+  }
+
+  to {
+    --reveal-radius: var(--reveal-end);
+  }
+}
+
+html[data-sky='shower-left'] {
+  --shower-flip: -1;
+}
+
+@keyframes fx-reveal {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes fx-drift {
+  to {
+    translate: 0 calc(var(--drift) * -1);
+  }
+}
+
+@keyframes fx-turn {
+  to {
+    transform: rotate(-20deg);
+    opacity: 0.6;
+  }
+}
+
+@keyframes fx-recede {
+  to {
+    opacity: 0;
+    translate: 0 var(--recede);
+  }
+}
+
+@keyframes fx-dim {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fx-settle {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fx-grow {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes fx-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes fx-here {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  3%,
+  97% {
+    opacity: 1;
+  }
+}
+
+/**
+ * NOTE: scroll-driven effects. Each is longhand-only so it never resets a
+ * timeline set by another class, and 1ms because Firefox ignores a zero duration.
+ */
+@utility fx-reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation-name: fx-reveal;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+
+@utility fx-drift {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      animation-name: fx-drift;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      will-change: translate;
+    }
+  }
+}
+
+@utility fx-turn {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      animation-name: fx-turn;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@utility fx-recede {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      animation-name: fx-recede;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 90lvh;
+    }
+  }
+}
+
+@utility fx-dim {
+  @supports (animation-timeline: scroll()) {
+    animation-name: fx-dim;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root);
+    animation-range: 20lvh 80lvh;
+  }
+}
+
+@utility fx-settle {
+  @supports (animation-timeline: scroll()) {
+    animation-name: fx-settle;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 7rem;
+  }
+}
+
+/**
+ * NOTE: a line grows while it crosses a mark a quarter of the way up the screen: it
+ * starts when its top reaches the mark and would end when its foot does. Ending at
+ * 80% lets one stretch of a chain finish before the next, which starts at its foot,
+ * begins.
+ */
+@utility fx-grow {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation-name: fx-grow;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view(block 0% 25%);
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+
+@utility fx-draw {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation-name: fx-draw;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --glyph;
+      animation-range: entry 30% cover 42%;
+    }
+  }
+}
+
+@utility fx-here {
+  @supports (animation-timeline: view()) {
+    animation-name: fx-here;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+}
+
+@utility timeline-glyph {
+  view-timeline-name: --glyph;
+}
+
+/**
+ * NOTE: the pointer lens. A heading holds two copies of its text in boxes of the
+ * same size: `lens-outside` hides its copy inside the lens and `lens-inside` shows
+ * its copy only there. Both boxes reach `--lens-bleed` past the heading so the mask
+ * cuts no letter, and the lens position is shifted by the same amount.
+ */
+/**
+ * NOTE: Bodoni's hairlines thin out as it grows, and below display size they break
+ * up on screen. Headings draw the serif from a smaller optical size, whose hairlines
+ * are sturdier, and a touch heavier. Light letters on a dark ground look thinner than
+ * they are, so the dark theme takes more weight again.
+ */
+/**
+ * NOTE: the side gutter, widened by what the phone reserves at that edge, so content
+ * keeps clear of it while backgrounds and rules still run to the screen's edge.
+ */
+@utility px-gutter-safe {
+  padding-left: calc(var(--gutter) + var(--safe-left));
+  padding-right: calc(var(--gutter) + var(--safe-right));
+}
+
+@utility serif-sturdy {
+  font-variation-settings:
+    'opsz' 14,
+    'wght' 430;
+
+  &:where([data-theme='dark'] *) {
+    font-variation-settings:
+      'opsz' 14,
+      'wght' 470;
+  }
+}
+
+/**
+ * NOTE: uncovers a plate's engraving as a soft circle spreading from `--wipe-x`
+ * `--wipe-y`; animate `--plate-reveal` from 0% to past 100% to run it.
+ */
+@utility plate-wipe {
+  mask-image: radial-gradient(
+    circle at var(--wipe-x, 50%) var(--wipe-y, 50%),
+    #000 calc(var(--plate-reveal) - 24%),
+    transparent var(--plate-reveal)
+  );
+}
+
+@utility lens-layer {
+  --lens-bleed: 0.25em;
+  --lens-at: calc(var(--lens-x, 0px) + var(--lens-bleed)) calc(var(--lens-y, 0px) + var(--lens-bleed));
+
+  display: block;
+  margin: calc(var(--lens-bleed) * -1);
+  padding: var(--lens-bleed);
+}
+
+@utility lens-outside {
+  mask-image: radial-gradient(circle var(--lens-radius) at var(--lens-at), transparent calc(100% - 1px), #000);
+}
+
+@utility lens-inside {
+  mask-image: radial-gradient(circle var(--lens-radius) at var(--lens-at), #000 calc(100% - 1px), transparent);
+}
+
+/**
+ * NOTE: a violet-to-yellow spectrum clipped to the letters. It runs out and back, so
+ * it tiles without a seam, and slides against the lens, so the letters change colour
+ * as the lens passes. The light theme takes deeper shades of the same hues: the
+ * bright ones vanish on a pale ground.
+ */
+@utility lens-iridescence {
+  --spectrum: #6a45ad, #b83a93, #d63d63, #d0552a, #b57400, #8a8500, #b57400, #d0552a, #d63d63, #b83a93, #6a45ad;
+
+  background-image: linear-gradient(90deg, var(--spectrum));
+  background-position-x: calc((var(--lens-x, 0px) + var(--lens-y, 0px)) * -1);
+  background-size: 5em 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  &:where([data-theme='dark'] *) {
+    --spectrum: #845ec2, #d65db1, #ff6f91, #ff9671, #ffc75f, #f9f871, #ffc75f, #ff9671, #ff6f91, #d65db1, #845ec2;
+  }
+}

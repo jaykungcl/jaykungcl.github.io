@@ -1,0 +1,69 @@
+---
+import BaseLayout from 'layouts/BaseLayout.astro'
+import AboutSection from 'modules/landing/components/AboutSection'
+import ContactSection from 'modules/landing/components/ContactSection'
+import ExperienceSection from 'modules/landing/components/ExperienceSection'
+import HeroSection from 'modules/landing/components/HeroSection'
+import JoinableStars from 'modules/landing/components/JoinableStars'
+import LocalTime from 'modules/landing/components/LocalTime'
+import ShowerCall from 'modules/landing/components/ShowerCall'
+import SiteFooter from 'modules/landing/components/SiteFooter'
+import SiteHeader from 'modules/landing/components/SiteHeader'
+import SkillsSection from 'modules/landing/components/SkillsSection'
+import SkyBackdrop from 'modules/landing/components/SkyBackdrop'
+import SkyCursor from 'modules/landing/components/SkyCursor'
+import SkyLog from 'modules/landing/components/SkyLog'
+import SkyObject from 'modules/landing/components/SkyObject'
+import ThemeToggle from 'modules/landing/components/ThemeToggle'
+import { SkyObjectKind } from 'modules/landing/constants'
+import {
+  ABOUT,
+  CONTACT,
+  EXPERIENCES,
+  FOOTER,
+  PROFILE,
+  SECTION_LINKS,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SKILL_GROUPS,
+} from 'modules/landing/locales'
+
+const [aboutLink, experienceLink, skillsLink, contactLink] = SECTION_LINKS
+---
+
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+  <SkyBackdrop />
+  <SiteHeader monogram={PROFILE.monogram} links={SECTION_LINKS}>
+    <ThemeToggle client:load />
+  </SiteHeader>
+  <main data-turn-ease>
+    <HeroSection profile={PROFILE} links={SECTION_LINKS}>
+      <JoinableStars client:idle />
+      <SkyObject slot="discovery" client:visible kind={SkyObjectKind.Pulsar} />
+      <ShowerCall slot="almanac" client:idle />
+    </HeroSection>
+    <AboutSection link={aboutLink} about={ABOUT}>
+      <SkyObject slot="discovery" client:visible kind={SkyObjectKind.Saturn} />
+    </AboutSection>
+    <ExperienceSection link={experienceLink} experiences={EXPERIENCES}>
+      <SkyObject slot="discovery" client:visible kind={SkyObjectKind.Comet} />
+    </ExperienceSection>
+    <SkillsSection link={skillsLink} groups={SKILL_GROUPS}>
+      <SkyObject slot="discovery" client:visible kind={SkyObjectKind.Galaxy} />
+    </SkillsSection>
+    <ContactSection link={contactLink} contact={CONTACT}>
+      <SkyObject slot="discovery" client:visible kind={SkyObjectKind.Moon} />
+      <LocalTime
+        slot="clock"
+        client:visible
+        place={CONTACT.clock.place}
+        timeZone={CONTACT.clock.timeZone}
+        zoneLabel={CONTACT.clock.zoneLabel}
+      />
+    </ContactSection>
+  </main>
+  <SiteFooter footer={FOOTER}>
+    <SkyLog client:idle />
+  </SiteFooter>
+  <SkyCursor client:idle />
+</BaseLayout>

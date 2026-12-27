@@ -1,0 +1,77 @@
+---
+import '@fontsource-variable/bodoni-moda/opsz.css'
+import '@fontsource-variable/figtree'
+import '@fontsource/ibm-plex-mono/400.css'
+import '@fontsource/ibm-plex-mono/500.css'
+import '@fontsource/italianno/latin-400.css'
+import 'styles/global.css'
+
+import { Theme } from 'modules/landing/constants'
+import { LandingLocalStorageKey } from 'modules/landing/keys'
+
+interface Props {
+  title: string
+  description: string
+}
+
+const { title, description } = Astro.props
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
+const themeKey = LandingLocalStorageKey.Theme
+const darkTheme = Theme.Dark
+const lightTheme = Theme.Light
+---
+
+<!doctype html>
+<html lang="en" class="bg-ground">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="generator" content={Astro.generator} />
+    <!-- NOTE: runs before first paint, so the page never flashes the other theme -->
+    <script is:inline define:vars={{ themeKey, darkTheme, lightTheme }}>
+      let theme
+
+      try {
+        const item = JSON.parse(localStorage.getItem(themeKey) ?? 'null')
+
+        if (item && item.expireAt > Date.now()) {
+          theme = item.value
+        }
+      } catch {
+        theme = undefined
+      }
+
+      if (theme !== darkTheme && theme !== lightTheme) {
+        theme = matchMedia('(prefers-color-scheme: dark)').matches ? darkTheme : lightTheme
+      }
+
+      document.documentElement.dataset.theme = theme
+    </script>
+  </head>
+  <body
+    class="font-sans text-ink antialiased [timeline-scope:--about,--experience,--skills,--contact]"
+  >
+    <slot />
+    <script>
+      import enableEasedAnchorScroll from 'common/utils/enableEasedAnchorScroll'
+      import enablePointerLens from 'common/utils/enablePointerLens'
+      import enablePressToggle from 'common/utils/enablePressToggle'
+      import enableTouchPress from 'common/utils/enableTouchPress'
+      import enableTurnEase from 'common/utils/enableTurnEase'
+
+      enableEasedAnchorScroll()
+      enablePointerLens()
+      enablePressToggle()
+      enableTouchPress()
+      enableTurnEase()
+    </script>
+  </body>
+</html>
