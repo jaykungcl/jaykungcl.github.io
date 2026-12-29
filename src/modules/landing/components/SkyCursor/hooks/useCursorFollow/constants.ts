@@ -1,7 +1,5 @@
 export const INTERACTIVE_SELECTOR = 'a, button, input, select, textarea, label'
 
-export const MOUSE_POINTER_TYPE = 'mouse'
-
 /**
  * NOTE: the share of the remaining gap the ring closes each frame; lower trails more.
  */

@@ -33,7 +33,7 @@ import chartConstellation from './utils/chartConstellation'
 
 /**
  * A section's constellation as a small atlas plate: its real stars joined into the
- * figure, named underneath. Pointed at, or pressed, the stars travel to where an old
+ * figure, named underneath. Pointed at, clicked or held, the stars travel to where an old
  * atlas engraved them and the engraved figure inks in around them, spreading from
  * the named star, with a line about the Sun's passage. Props: {@link ConstellationPlateProps}.
  *
@@ -42,13 +42,14 @@ import chartConstellation from './utils/chartConstellation'
  *   outside the sphere, so each dot ends on the engraver's own star.
  * - The plate and both caption lines keep their room at all times, so nothing on
  *   the page moves or is covered when the engraving appears.
- * - A press pins the engraving, which is how a touch screen sees it. The pin is
- *   `aria-pressed`, flipped by the page's `enablePressToggle`.
+ * - A click or the keyboard pins the engraving. On a touch screen it shows only while
+ *   a finger is held on the plate, wherever the finger is dragged, and goes when it
+ *   lifts. Both are `aria-pressed`, set by the page's `enablePressToggle`.
  * - The lines draw themselves as the plate scrolls into view.
  *
  * @example States
  * ```tsx
- * // default — stars and lines; hover or press brings in the engraving
+ * // default — stars and lines; hover, a click or a held finger brings in the engraving
  * <ConstellationPlate figure={ZODIAC_FIGURE_MAPPER[Zodiac.Libra]} copy={ZODIAC_COPY[Zodiac.Libra]} />
  * ```
  */

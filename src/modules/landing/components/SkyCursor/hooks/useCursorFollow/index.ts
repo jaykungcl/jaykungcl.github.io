@@ -1,12 +1,11 @@
 import { useEffect } from 'react'
 import type { RefObject } from 'react'
 
-import { FINE_POINTER_QUERY, REDUCED_MOTION_QUERY } from 'common/constants'
+import { FINE_POINTER_QUERY, MOUSE_POINTER_TYPE, REDUCED_MOTION_QUERY } from 'common/constants'
 
 import {
   CURSOR_ON,
   INTERACTIVE_SELECTOR,
-  MOUSE_POINTER_TYPE,
   RING_EASE,
   RING_SETTLE_PX,
 } from './constants'

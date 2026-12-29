@@ -6,9 +6,14 @@ const HIDDEN = 'transition-opacity duration-500 group-hover:opacity-0 group-has-
 
 export const PlateRoot = classed({ tag: 'figure', classes: 'group mt-2 flex w-full max-w-72 flex-col gap-2' })
 
+/**
+ * NOTE: a finger holds this button to see the engraving, so the highlight, selection
+ * and menu a phone adds to a long press are turned off.
+ */
 export const PlateButton = classed({
   tag: 'button',
-  classes: 'relative block aspect-[6/5] w-full cursor-pointer text-left',
+  classes:
+    'relative block aspect-[6/5] w-full cursor-pointer text-left select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]',
 })
 
 export const PlateChart = classed({

@@ -16,6 +16,6 @@ export const STAR_NAME_DROP = 3.5
 export const FULL_PERCENT = 100
 
 /**
- * NOTE: the value of `aria-pressed` a plate starts with; `enablePressToggle` flips it.
+ * NOTE: the value of `aria-pressed` a plate starts with; `enablePressToggle` sets it.
  */
 export const NOT_PRESSED = 'false'

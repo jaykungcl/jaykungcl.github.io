@@ -1,4 +1,6 @@
-import { MOUSE_POINTER_TYPE, PRESS_OFF, PRESS_ON, PRESS_SELECTOR } from './constants'
+import { MOUSE_POINTER_TYPE } from 'common/constants'
+
+import { PRESS_OFF, PRESS_ON, PRESS_SELECTOR } from './constants'
 
 /**
  * Lets every element marked `data-press` know while a finger is down on it, so CSS
