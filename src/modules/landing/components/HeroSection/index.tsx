@@ -12,6 +12,8 @@ import {
   Intro,
   Name,
   NameFill,
+  NameFringeCool,
+  NameFringeWarm,
   NameGhost,
   NameIridescence,
   NameLensRim,
@@ -44,7 +46,8 @@ import type { HeroSectionProps } from './types'
  * - `children` fill the open sky, a box that never overlaps the text at any width.
  * - The name is marked `data-lens`: once the page runs `enablePointerLens`, a lens
  *   opens over its letters, under a mouse that points at them or a finger that presses
- *   them, and shows them iridescent: the page's one colour, gone when the lens closes.
+ *   them, and shows them iridescent, with a soft red and blue split that widens toward
+ *   the lens's edge: the page's one colour, gone when the lens closes.
  *   Without the script the name is simply the name. It cannot be selected.
  * - The nickname is printed small beside the first name, the way an atlas labels a star.
  *
@@ -70,6 +73,14 @@ const HeroSection = ({ profile, links, children, className, discovery, almanac }
             <NameLine>{profile.firstName}</NameLine>
             <NameLine>{profile.lastName}</NameLine>
           </NameFill>
+          <NameFringeWarm aria-hidden="true">
+            <NameLine>{profile.firstName}</NameLine>
+            <NameLine>{profile.lastName}</NameLine>
+          </NameFringeWarm>
+          <NameFringeCool aria-hidden="true">
+            <NameLine>{profile.firstName}</NameLine>
+            <NameLine>{profile.lastName}</NameLine>
+          </NameFringeCool>
           <NameIridescence aria-hidden="true">
             <NameLine data-lens-zone="">{profile.firstName}</NameLine>
             <NameLine data-lens-zone="">{profile.lastName}</NameLine>

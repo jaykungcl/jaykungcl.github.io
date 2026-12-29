@@ -6,10 +6,10 @@
 /**
  * NOTE: the hero has four layouts. `duo`: its text and its menu constellation sit
  * side by side, on a wide screen or a smaller one held on its side (a tablet, an open
- * folding phone). `stack`: an upright tablet tall enough for the sky, the text and
- * the constellation in one screen. `low`: a phone held on its side. None of them: an
- * upright phone, where the sky and the text fill the first screen and the
- * constellation follows.
+ * folding phone). `stack`: an upright tablet or open folding phone tall enough for the
+ * sky, the text and the constellation in one screen. `low`: a phone held on its side.
+ * None of them: an upright phone, where the sky and the text fill the first screen and
+ * the constellation follows.
  */
 @custom-variant duo {
   @media (width >= 71rem), ((width >= 44rem) and (aspect-ratio >= 5/4)) {
@@ -17,20 +17,50 @@
   }
 }
 
+/**
+ * NOTE: the height floor sits under an open folding phone's shortest upright screen
+ * (867px, with the browser's bars showing), so the layout holds as the bars come and go.
+ */
 @custom-variant stack {
-  @media (width >= 40rem) and (width < 71rem) and (height >= 56rem) and (aspect-ratio < 5/4) {
+  @media (width >= 40rem) and (width < 71rem) and (height >= 53rem) and (aspect-ratio < 5/4) {
+    @slot;
+  }
+}
+
+/**
+ * NOTE: `duo` on a short screen (an open folding phone on its side, a short laptop
+ * window), where the sky is only a strip. Declared after `duo` so it wins over it.
+ */
+@custom-variant squat {
+  @media ((width >= 71rem) or ((width >= 44rem) and (aspect-ratio >= 5/4))) and (height < 44rem) {
     @slot;
   }
 }
 
 /**
  * NOTE: a phone held on its side is the one screen that is both wide for its height
- * (3:2 or more) and short (500px or less; the tallest phones are about 480px across,
- * the smallest tablets about 600px). The width floor leaves out small windows too
- * narrow for two columns. Declared last so it wins over `duo`, which also matches.
+ * (4:3 or more; a folding phone's outer screen is about 3:2 and loses some of that to
+ * the browser's bars) and short (500px or less; the tallest phones are about 480px
+ * across, the smallest tablets about 600px). The width floor leaves out small windows
+ * too narrow for two columns. Declared last so it wins over `duo`, which also matches.
  */
 @custom-variant low {
-  @media (aspect-ratio >= 3/2) and (height <= 31.25rem) and (width >= 34rem) {
+  @media (aspect-ratio >= 4/3) and (height <= 31.25rem) and (width >= 34rem) {
+    @slot;
+  }
+}
+
+/**
+ * NOTE: for the content sections, not the hero: a screen wider than it is tall
+ * (`orientation: landscape`) yet too narrow for a section's heading to sit beside its
+ * body. That is a phone or a small tablet held on its side; an upright tablet of the
+ * same width is not, and keeps the stacked layout. The floor leaves out screens too
+ * narrow for two columns, such as an upright phone whose keyboard has made it wider
+ * than tall. The ceiling sits just past the width where the heading moves beside the
+ * body by itself (about 64rem).
+ */
+@custom-variant sideways {
+  @media (orientation: landscape) and (width >= 34rem) and (width < 65rem) {
     @slot;
   }
 }
@@ -91,7 +121,9 @@
   --animate-meteor-once: meteor-once 0.9s ease-in var(--meteor-delay, 0s) both;
   --animate-satellite: satellite 97s linear infinite;
   --animate-pulsar: pulsar 1.337s linear infinite;
-  --animate-iridesce: iridesce 2s ease-in-out infinite alternate var(--iridesce-state, paused);
+  --animate-iridesce: iridesce 2.4s linear infinite var(--iridesce-state, paused);
+  --animate-fringe-warm: fringe-warm 2.6s ease-in-out infinite alternate var(--iridesce-state, paused);
+  --animate-fringe-cool: fringe-cool 2.6s ease-in-out infinite alternate var(--iridesce-state, paused);
 
   @keyframes rise {
     from {
@@ -183,13 +215,43 @@
     }
   }
 
+  /**
+   * NOTE: a full turn of the colour wheel, so the letters pass through every hue and
+   * the loop has no seam.
+   */
   @keyframes iridesce {
     from {
-      filter: hue-rotate(-20deg);
+      filter: hue-rotate(0deg);
     }
 
     to {
-      filter: hue-rotate(20deg);
+      filter: hue-rotate(360deg);
+    }
+  }
+
+  /**
+   * NOTE: the two coloured fringes of the name's lens. One is a slightly smaller copy
+   * of the letters and one a slightly larger, both about the lens's middle, so the
+   * colours part more the nearer the lens's edge, as light does in a real one. The
+   * sizes drift a little, as if the focus were breathing.
+   */
+  @keyframes fringe-warm {
+    from {
+      scale: 0.965;
+    }
+
+    to {
+      scale: 0.935;
+    }
+  }
+
+  @keyframes fringe-cool {
+    from {
+      scale: 1.035;
+    }
+
+    to {
+      scale: 1.065;
     }
   }
 
@@ -549,14 +611,23 @@ html[data-sky='shower-left'] {
   mask-image: radial-gradient(circle var(--lens-radius) at var(--lens-at), transparent calc(100% - 1px), #000);
 }
 
+/**
+ * NOTE: `--lens-trim` shrinks the opening for a layer that is itself enlarged, so its
+ * opening still ends at the lens's rim.
+ */
 @utility lens-inside {
-  mask-image: radial-gradient(circle var(--lens-radius) at var(--lens-at), #000 calc(100% - 1px), transparent);
+  mask-image: radial-gradient(
+    circle calc(var(--lens-radius) * var(--lens-trim, 1)) at var(--lens-at),
+    #000 calc(100% - 1px),
+    transparent
+  );
 }
 
 /**
  * NOTE: a violet-to-yellow spectrum clipped to the letters. It runs out and back, so
  * it tiles without a seam, and slides against the lens, so the letters change colour
- * as the lens passes. The light theme takes deeper shades of the same hues: the
+ * as the lens passes. One run is a little wider than the lens, so the lens holds most
+ * of the spectrum at once. The light theme takes deeper shades of the same hues: the
  * bright ones vanish on a pale ground.
  */
 @utility lens-iridescence {
@@ -564,7 +635,7 @@ html[data-sky='shower-left'] {
 
   background-image: linear-gradient(90deg, var(--spectrum));
   background-position-x: calc((var(--lens-x, 0px) + var(--lens-y, 0px)) * -1);
-  background-size: 5em 100%;
+  background-size: 3.2em 100%;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 

@@ -17,6 +17,13 @@ export const MIN_GAP_RATIO = 0.6
 export const EDGE_MARGIN_PX = 26
 
 /**
+ * NOTE: the most of a box's width or height one edge's margin may take. A box too
+ * small for the full margin keeps this share clear instead, so its stars stay inside
+ * it and still spread over its middle.
+ */
+export const MAX_EDGE_MARGIN_RATIO = 0.25
+
+/**
  * NOTE: tries per star before giving up on a crowded box; a box may end a star short.
  */
 export const MAX_TRIES_PER_STAR = 40

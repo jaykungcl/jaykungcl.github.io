@@ -17,6 +17,9 @@ import type { SectionShellProps } from './types'
  *   that places itself in the section's margins.
  * - Where the screen is too narrow for the body to sit beside the heading, the body
  *   drops below it and the constellation moves to the middle of the row.
+ * - On a phone or small tablet held on its side the heading and the body share the left
+ *   column and the constellation takes the right one, where it stays in view while the
+ *   section scrolls.
  * - The heading fades up as it scrolls in; where scroll-driven animation is missing or
  *   reduced motion is on, it is simply shown.
  *

@@ -6,13 +6,15 @@ import classed from 'common/utils/classed'
  * narrower than the name, so the constellation gives way first. `stack`: sky, text
  * and constellation in one column. `low`: no sky; the text and the constellation
  * share one row, centred in the little height there is, and the constellation's
- * size follows that height. All three fill one screen exactly. An upright phone: see
- * `HeroScreen`.
+ * size follows that height, or the width left beside the name where that is less.
+ * All three fill one screen exactly. An upright phone: see `HeroScreen`. Nothing may
+ * widen the page: a label of the constellation reaches past its box, so what would
+ * pass the screen's edge is cut off there.
  */
 export const HeroRoot = classed({
   tag: 'section',
   classes:
-    'relative flex flex-col px-gutter-safe pb-20 stack:min-h-svh stack:pt-[calc(5rem+var(--safe-top))] stack:pb-[calc(clamp(1.75rem,6svh,3.5rem)+var(--safe-bottom))] duo:grid duo:min-h-svh duo:grid-cols-[minmax(min-content,1fr)_minmax(13rem,27.5rem)] duo:grid-rows-[1fr_auto] duo:gap-x-12 duo:pt-[calc(clamp(4.25rem,10svh,5rem)+var(--safe-top))] duo:pb-[calc(clamp(1.75rem,9svh,5rem)+var(--safe-bottom))] low:grid low:min-h-svh low:grid-cols-[minmax(min-content,1fr)_calc(clamp(13rem,62svh,27.5rem)+2.5rem)] low:grid-rows-1 low:items-center low:gap-x-8 low:pt-[calc(4rem+var(--safe-top))] low:pb-[calc(0.5rem+var(--safe-bottom))]',
+    'relative flex flex-col overflow-x-clip px-gutter-safe pb-20 stack:min-h-svh stack:pt-[calc(5rem+var(--safe-top))] stack:pb-[calc(clamp(1.75rem,30svh-14rem,3.5rem)+var(--safe-bottom))] duo:grid duo:min-h-svh duo:grid-cols-[minmax(min-content,1fr)_minmax(13rem,27.5rem)] duo:grid-rows-[1fr_auto] duo:gap-x-12 duo:pt-[calc(clamp(4.25rem,10svh,5rem)+var(--safe-top))] duo:pb-[calc(clamp(1.75rem,9svh,5rem)+var(--safe-bottom))] low:grid low:min-h-svh low:grid-cols-[minmax(min-content,1fr)_minmax(11.5rem,calc(clamp(13rem,62svh,27.5rem)+2.5rem))] low:grid-rows-1 low:items-center low:gap-x-8 low:pt-[calc(4rem+var(--safe-top))] low:pb-[calc(0.5rem+var(--safe-bottom))]',
 })
 
 /**
@@ -67,8 +69,32 @@ export const Name = classed({
 
 export const NameFill = classed({ tag: 'span', classes: 'lens-layer lens-outside' })
 
+const FRINGE =
+  'pointer-events-none absolute inset-0 lens-layer lens-inside [transform-origin:var(--lens-at)] blur-[0.01em] group-data-[lens=on]/lens:[--iridesce-state:running]'
+
 /**
- * NOTE: the hues shimmer only while the lens is open; closed, the animation is paused.
+ * NOTE: the lens splits the letters' light, as a cheap telescope does: a red copy and a
+ * blue one show softly from under the iridescent letters, not at all in the lens's
+ * middle and further apart toward its edge. The split drifts slowly while the lens is
+ * open, and holds still under reduced motion. The light theme takes deeper shades,
+ * which a pale ground needs.
+ */
+export const NameFringeWarm = classed({
+  tag: 'span',
+  classes: `${FRINGE} scale-[0.95] text-[#d4143c] dark:text-[#ff3b6b] motion-safe:animate-fringe-warm`,
+})
+
+/**
+ * NOTE: enlarged, so its opening is trimmed to end at the lens's rim.
+ */
+export const NameFringeCool = classed({
+  tag: 'span',
+  classes: `${FRINGE} scale-[1.05] text-[#0086b3] [--lens-trim:0.935] dark:text-[#3de0ff] motion-safe:animate-fringe-cool`,
+})
+
+/**
+ * NOTE: the hues turn through the whole colour wheel, and only while the lens is open;
+ * closed, the animation is paused.
  */
 export const NameIridescence = classed({
   tag: 'span',

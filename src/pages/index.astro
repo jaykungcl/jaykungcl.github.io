@@ -36,7 +36,7 @@ const [aboutLink, experienceLink, skillsLink, contactLink] = SECTION_LINKS
   <SiteHeader monogram={PROFILE.monogram} links={SECTION_LINKS}>
     <ThemeToggle client:load />
   </SiteHeader>
-  <main data-turn-ease>
+  <main data-turn-ease data-resize-anchor>
     <HeroSection profile={PROFILE} links={SECTION_LINKS}>
       <JoinableStars client:idle />
       <SkyObject slot="discovery" client:visible kind={SkyObjectKind.Pulsar} />
