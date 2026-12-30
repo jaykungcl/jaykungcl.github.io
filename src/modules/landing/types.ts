@@ -19,6 +19,20 @@ export interface SkyPosition {
 }
 
 /**
+ * The card a social site or chat app shows when the site's address is shared.
+ */
+export interface ShareImage {
+  /** Where the image is served, from the site's root. */
+  path: string
+  /** MIME type, such as `image/png`. */
+  type: string
+  width: number
+  height: number
+  /** What the card shows, for readers who cannot see it. */
+  alt: string
+}
+
+/**
  * Who the page is about: the facts the hero shows.
  */
 export interface Profile {
@@ -127,6 +141,10 @@ export interface ContactContent {
   /** The greeting above the address, a few words long. */
   invitation: string
   email: string
+  /** The name of the icon button that copies the address: read out, and shown on hover. */
+  copyLabel: string
+  /** What a screen reader hears once the address is copied. */
+  copiedLabel: string
   links: LabelledLink[]
   clock: ContactClock
 }

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Share card</title>
+    <style>
+      @font-face {
+        font-family: 'Bodoni Moda Variable';
+        font-weight: 400 900;
+        src: url('../../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2')
+          format('woff2-variations');
+      }
+
+      @font-face {
+        font-family: 'Figtree Variable';
+        font-weight: 300 900;
+        src: url('../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2')
+          format('woff2-variations');
+      }
+
+      @font-face {
+        font-family: 'IBM Plex Mono';
+        font-weight: 400;
+        src: url('../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2')
+          format('woff2');
+      }
+
+      :root {
+        --ground: #0a0c11;
+        --ink: #e8e9ec;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--ground);
+        color: var(--ink);
+        font-family: 'Figtree Variable', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      svg {
+        position: absolute;
+        overflow: visible;
+      }
+
+      .sky {
+        inset: 0;
+        width: 1200px;
+        height: 630px;
+      }
+
+      .grid {
+        fill: none;
+        stroke: var(--ink);
+        stroke-opacity: 0.1;
+      }
+
+      .ecliptic {
+        fill: none;
+        stroke: var(--ink);
+        stroke-opacity: 0.22;
+        stroke-dasharray: 2 8;
+      }
+
+      .star {
+        fill: var(--ink);
+      }
+
+      .figure {
+        top: 150px;
+        right: 72px;
+        width: 418px;
+        height: 342px;
+      }
+
+      .figure polyline {
+        fill: none;
+        stroke: var(--ink);
+        stroke-opacity: 0.5;
+      }
+
+      .mono {
+        position: absolute;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 17px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        white-space: pre;
+      }
+
+      .monogram {
+        top: 56px;
+        left: 72px;
+        font-size: 20px;
+        letter-spacing: 0.04em;
+        text-transform: none;
+      }
+
+      .address {
+        top: 58px;
+        right: 72px;
+        opacity: 0.6;
+      }
+
+      .coordinates {
+        top: 206px;
+        left: 72px;
+        opacity: 0.7;
+      }
+
+      h1 {
+        position: absolute;
+        top: 246px;
+        left: 68px;
+        font-family: 'Bodoni Moda Variable', serif;
+        font-size: 108px;
+        font-weight: 400;
+        /* NOTE: a small optical size keeps the hairlines from vanishing in a thumbnail */
+        font-variation-settings:
+          'opsz' 18,
+          'wght' 440;
+        line-height: 1;
+        letter-spacing: -0.01em;
+      }
+
+      .role {
+        position: absolute;
+        top: 492px;
+        left: 72px;
+        display: flex;
+        gap: 22px;
+        font-size: 30px;
+        font-weight: 500;
+      }
+
+      .role span {
+        font-weight: 400;
+        opacity: 0.6;
+      }
+    </style>
+  </head>
+  <body>
+    <svg class="sky" viewBox="0 0 1200 630" aria-hidden="true">
+      <g class="grid">
+        <circle cx="900" cy="-160" r="220" />
+        <circle cx="900" cy="-160" r="380" />
+        <circle cx="900" cy="-160" r="540" />
+        <circle cx="900" cy="-160" r="700" />
+        <circle cx="900" cy="-160" r="860" />
+        <circle cx="900" cy="-160" r="1020" />
+        <line x1="900" y1="-160" x2="-200" y2="520" />
+        <line x1="900" y1="-160" x2="120" y2="800" />
+        <line x1="900" y1="-160" x2="520" y2="900" />
+        <line x1="900" y1="-160" x2="900" y2="900" />
+        <line x1="900" y1="-160" x2="1280" y2="900" />
+        <line x1="900" y1="-160" x2="1500" y2="520" />
+      </g>
+      <path class="ecliptic" d="M-20 470 Q 600 250 1220 388" />
+      <g id="stars"></g>
+    </svg>
+    <svg class="figure" viewBox="0 0 440 360" aria-hidden="true">
+      <polyline points="44,72 164,40 286,104 252,222 380,296" />
+      <polyline points="286,104 404,74" />
+      <circle class="star" cx="164" cy="40" r="2.4" />
+      <circle class="star" cx="404" cy="74" r="2.4" />
+      <circle class="star" cx="44" cy="72" r="5" />
+      <circle class="star" cx="286" cy="104" r="5.6" />
+      <circle class="star" cx="252" cy="222" r="4.4" />
+      <circle class="star" cx="380" cy="296" r="5" />
+    </svg>
+    <div class="mono monogram">&lt;CL /&gt;</div>
+    <div class="mono address">jaykungcl.github.io</div>
+    <div class="mono coordinates">13.7563° N  100.5018° E  /  Bangkok</div>
+    <h1>Chaiyasit<br />Lertkultanon</h1>
+    <div class="role">Software Engineer <span>Ex-MD</span></div>
+    <script>
+      // NOTE: a fixed seed, so every render scatters the same stars
+      let seed = 1919
+
+      const next = () => {
+        seed = (seed * 1664525 + 1013904223) % 4294967296
+
+        return seed / 4294967296
+      }
+
+      const stars = document.getElementById('stars')
+
+      for (let index = 0; index < 90; index += 1) {
+        const star = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
+
+        star.setAttribute('class', 'star')
+        star.setAttribute('cx', (next() * 1200).toFixed(1))
+        star.setAttribute('cy', (next() * 630).toFixed(1))
+        star.setAttribute('r', (0.5 + next() * 1.1).toFixed(2))
+        star.setAttribute('opacity', (0.25 + next() * 0.6).toFixed(2))
+        stars.append(star)
+      }
+    </script>
+  </body>
+</html>

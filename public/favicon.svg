@@ -1,7 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <style>
-    path { fill: #12141a; }
-    @media (prefers-color-scheme: dark) { path { fill: #e8e9ec; } }
+    g { fill: #12141a; stroke: #12141a; }
+    @media (prefers-color-scheme: dark) { g { fill: #e8e9ec; stroke: #e8e9ec; } }
   </style>
-  <path d="M16 2c1.2 8.2 5.8 12.8 14 14-8.2 1.2-12.8 5.8-14 14-1.2-8.2-5.8-12.8-14-14 8.2-1.2 12.8-5.8 14-14z" />
+  <defs>
+    <!-- the front of the ring cuts a gap out of the planet, so it reads on any tab colour -->
+    <mask id="gap">
+      <rect width="32" height="32" fill="#fff" />
+      <path d="M1 16a15 4.3 0 0 0 30 0" fill="none" stroke="#000" stroke-width="4.2" />
+    </mask>
+  </defs>
+  <g transform="rotate(-20 16 16)">
+    <circle cx="16" cy="16" r="9.5" stroke="none" mask="url(#gap)" />
+    <ellipse cx="16" cy="16" rx="15" ry="4.3" fill="none" stroke-width="1.9" />
+  </g>
 </svg>

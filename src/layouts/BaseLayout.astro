@@ -8,14 +8,20 @@ import 'styles/global.css'
 
 import { Theme } from 'modules/landing/constants'
 import { LandingLocalStorageKey } from 'modules/landing/keys'
+import type { ShareImage } from 'modules/landing/types'
 
 interface Props {
   title: string
   description: string
+  /** The site's own name, shown beside the title where a link to it is shared. */
+  siteName: string
+  /** The card shown where a link to the site is shared. */
+  shareImage: ShareImage
 }
 
-const { title, description } = Astro.props
+const { title, description, siteName, shareImage } = Astro.props
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
+const shareImageUrl = new URL(shareImage.path, Astro.site)
 const themeKey = LandingLocalStorageKey.Theme
 const darkTheme = Theme.Dark
 const lightTheme = Theme.Light
@@ -34,6 +40,18 @@ const lightTheme = Theme.Light
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={shareImageUrl} />
+    <meta property="og:image:type" content={shareImage.type} />
+    <meta property="og:image:width" content={String(shareImage.width)} />
+    <meta property="og:image:height" content={String(shareImage.height)} />
+    <meta property="og:image:alt" content={shareImage.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImageUrl} />
+    <meta name="twitter:image:alt" content={shareImage.alt} />
     <meta name="generator" content={Astro.generator} />
     <!-- NOTE: runs before first paint, so the page never flashes the other theme -->
     <script is:inline define:vars={{ themeKey, darkTheme, lightTheme }}>
@@ -61,6 +79,7 @@ const lightTheme = Theme.Light
   >
     <slot />
     <script>
+      import enableCopyButtons from 'common/utils/enableCopyButtons'
       import enableEasedAnchorScroll from 'common/utils/enableEasedAnchorScroll'
       import enablePointerLens from 'common/utils/enablePointerLens'
       import enablePressToggle from 'common/utils/enablePressToggle'
@@ -68,6 +87,7 @@ const lightTheme = Theme.Light
       import enableTouchPress from 'common/utils/enableTouchPress'
       import enableTurnEase from 'common/utils/enableTurnEase'
 
+      enableCopyButtons()
       enableEasedAnchorScroll()
       enablePointerLens()
       enablePressToggle()

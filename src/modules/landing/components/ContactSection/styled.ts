@@ -7,8 +7,14 @@ export const Invitation = classed({ tag: 'p', classes: 'font-display text-statem
 export const EmailLink = classed({
   tag: 'a',
   classes:
-    'max-w-full self-start py-2.5 font-sans text-contact font-medium underline decoration-ink/40 decoration-1 underline-offset-[0.3em] transition-colors [overflow-wrap:anywhere] hover:decoration-ink',
+    'max-w-full self-start py-2.5 font-mono text-contact font-normal underline decoration-ink/40 decoration-1 underline-offset-[0.3em] transition-[color,text-decoration-color] [overflow-wrap:anywhere] hover:decoration-ink motion-safe:group-has-[[data-copied=true]]/email:animate-glint motion-safe:group-has-[[data-copied=true]]/email:text-glint motion-safe:group-has-[[data-copied=true]]/email:decoration-ink',
 })
+
+/**
+ * NOTE: while the copy button inside reports a copy, the spectrum washes across the
+ * address once, from its first letter towards the button.
+ */
+export const EmailRow = classed({ tag: 'div', classes: 'group/email flex flex-wrap items-center gap-x-3' })
 
 export const ProfileRow = classed({
   tag: 'div',

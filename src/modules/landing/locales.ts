@@ -6,10 +6,25 @@ import type {
   FooterContent,
   Profile,
   SectionLink,
+  ShareImage,
   SkillGroup,
 } from './types'
 
-export const SITE_TITLE = 'Chaiyasit Lertkultanon · Software Engineer'
+export const SITE_TITLE = 'JDev · Chaiyasit Lertkultanon'
+
+export const SITE_NAME = 'Chaiyasit Lertkultanon'
+
+/**
+ * NOTE: rendered by `npm run og` from `scripts/share-card/card.html`; the size is the
+ * one that script renders at.
+ */
+export const SHARE_IMAGE: ShareImage = {
+  path: '/og.png',
+  type: 'image/png',
+  width: 1200,
+  height: 630,
+  alt: 'Chaiyasit Lertkultanon, Software Engineer, on a star chart with a small constellation and the coordinates of Bangkok',
+}
 
 export const SITE_DESCRIPTION =
   'Chaiyasit Lertkultanon is a software engineer in Bangkok and a former doctor, building across the whole stack: interfaces, APIs, data, cloud and the architecture that holds them together.'
@@ -23,7 +38,7 @@ export const PROFILE: Profile = {
   roleNote: 'Ex-MD',
   coordinates: '13.7563° N  100.5018° E  /  BANGKOK',
   intro:
-    'Full-stack, from the pixel to the packet, grounded in fundamentals.\nBuilt for experience and usability, and made to last.',
+    'Full-stack, from the pixel to the packet, grounded in fundamentals.\nI believe software should be built around the people who use it, and made to last.',
 }
 
 export const SECTION_LINKS: SectionLink[] = [
@@ -34,10 +49,10 @@ export const SECTION_LINKS: SectionLink[] = [
 ]
 
 export const ABOUT: AboutContent = {
-  statement: 'Doctor turned software engineer, working across the whole stack.',
+  statement: 'Doctor turned software engineer.',
   paragraphs: [
     "After years of studying medicine at Siriraj and working as a doctor, I came to realise that treating people's illnesses is just one of many ways to contribute to society. What matters is living fully and doing what you love, in a way that leaves the world a little better. Harvard's CS50x was my ticket into computer science. It left me intrigued, and I set out to become a software engineer. I'm drawn to problems that demand intense critical thinking, and to challenging work that keeps teaching me something new.",
-    "Since 2022 I've built learning platforms, hospital systems and payment flows, from the interface down to the data, cloud and network underneath. The domains keep changing; the part I enjoy stays the same: working out how the whole system fits together.",
+    "Since 2022 I've built learning platforms, hospital systems and payment flows, from the interface down to the data, cloud and network underneath. The domains keep changing; the part I enjoy stays the same: working out what happens under the hood, and how the whole system fits together.",
   ],
   facts: [
     { label: 'Based in', value: 'Bangkok, Thailand' },
@@ -75,7 +90,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
   },
   {
     period: 'Mar 2022 – Jun 2024',
-    organization: 'Skooldio',
+    organization: 'Skooldio / Skooldio Tech',
     title: 'Software Engineer',
     summary:
       "Learning platforms for businesses and learners, designed and built with Skooldio's partners in React and Next.js alongside design and product teams. Scalable GraphQL APIs with NestJS and Apollo. CI/CD pipelines set up and cloud resources managed on Google Cloud and AWS.",
@@ -83,10 +98,10 @@ export const EXPERIENCES: ExperienceEntry[] = [
   },
   {
     period: '2021 – 2022',
-    organization: 'The move into software',
+    organization: 'Changing course',
     title: 'Harvard CS50 and Codecamp Thailand #10',
     summary:
-      "CS50's Introduction to Computer Science (CS50x) and CS50's Web Programming with Python and JavaScript, taken online from Harvard, then Codecamp Thailand #10.",
+      "CS50's Introduction to Computer Science (CS50x) and CS50's Web Programming with Python and JavaScript, taken online from Harvard, and Codecamp Thailand #10.",
     kind: ExperienceKind.Education,
     links: [
       {
@@ -101,16 +116,16 @@ export const EXPERIENCES: ExperienceEntry[] = [
   },
   {
     period: '2019 – 2021',
-    organization: 'Prince of Songkla University',
+    organization: 'Prince of Songkla University Hospital',
     title: 'Medical Doctor, Orthopedic Resident',
-    summary: 'Clinical work as a doctor and residency training in orthopedics.',
+    summary: 'Clinical work as a doctor and residency training in orthopedics, in Hatyai, Thailand.',
     kind: ExperienceKind.Work,
   },
   {
     period: '2014 – 2019',
     organization: 'Mahidol University',
     title: 'Doctor of Medicine, First Class Honors',
-    summary: 'Faculty of Medicine Siriraj Hospital.',
+    summary: 'Faculty of Medicine Siriraj Hospital in Bangkok.',
     kind: ExperienceKind.Education,
   },
 ]
@@ -139,7 +154,23 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     title: 'APIs and data',
     summary: 'Services that scale with the product, and data models that keep patient records sound.',
-    skills: ['Node.js', 'NestJS', 'Go', 'Python', 'GraphQL', 'REST', 'PostgreSQL', 'MySQL', 'Redis', 'Kafka', 'Firebase'],
+    skills: [
+      'Node.js',
+      'NestJS',
+      'Go',
+      'Python',
+      'API design',
+      'REST',
+      'GraphQL',
+      'Apollo',
+      'gRPC',
+      'WebSockets',
+      'PostgreSQL',
+      'MySQL',
+      'Redis',
+      'Kafka',
+      'Firebase',
+    ],
   },
   {
     title: 'Cloud and delivery',
@@ -211,14 +242,16 @@ export const SKILL_GROUPS: SkillGroup[] = [
 export const CONTACT: ContactContent = {
   invitation: 'Say hello.',
   email: 'chaiyasit.ler@gmail.com',
+  copyLabel: 'Copy address',
+  copiedLabel: 'Copied',
   links: [
-    { label: 'GitHub', href: 'https://github.com/jaykungcl' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/chaiyasit-lertkultanon-b92b71211/' },
+    { label: 'GitHub', href: 'https://github.com/jaykungcl' },
   ],
   clock: { label: 'Local time', place: 'Bangkok', timeZone: 'Asia/Bangkok', zoneLabel: 'UTC+7' },
 }
 
 export const FOOTER: FooterContent = {
-  copyright: '© 2026 Chaiyasit Lertkultanon',
+  copyright: '© 2027 Chaiyasit Lertkultanon',
   note: 'Charted from Bangkok',
 }

@@ -23,7 +23,9 @@ import {
   FOOTER,
   PROFILE,
   SECTION_LINKS,
+  SHARE_IMAGE,
   SITE_DESCRIPTION,
+  SITE_NAME,
   SITE_TITLE,
   SKILL_GROUPS,
 } from 'modules/landing/locales'
@@ -31,7 +33,7 @@ import {
 const [aboutLink, experienceLink, skillsLink, contactLink] = SECTION_LINKS
 ---
 
-<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION} siteName={SITE_NAME} shareImage={SHARE_IMAGE}>
   <SkyBackdrop />
   <SiteHeader monogram={PROFILE.monogram} links={SECTION_LINKS}>
     <ThemeToggle client:load />

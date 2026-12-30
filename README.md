@@ -58,6 +58,7 @@ Almost nothing on the page points at these; a visitor finds them or does not.
 | The cursor is a star with a trailing reticle that opens over anything pressable | `SkyCursor` |
 | Turning a phone or tablet fades the page into its new layout instead of snapping | `src/common/utils/enableTurnEase` (on the element marked `data-turn-ease`) |
 | Turning a phone, opening a folding one or resizing a window keeps the section being read in view | `src/common/utils/enableResizeAnchor` (the children of the element marked `data-resize-anchor`) |
+| A small icon beside the email address copies it: its two sheets part under the pointer, the name's spectrum washes across the whole address, and the icon flares into a checkmark that stays for two seconds. It shows only where the browser can copy | `src/common/utils/enableCopyButtons` (buttons marked `data-copy`), `ContactSection/components/CopyButton`, `text-glint` in `src/styles/global.css` |
 | Menu links glide to their section instead of jumping | `src/common/utils/enableEasedAnchorScroll` |
 
 Component folders are under `src/modules/landing/components/`. All of it stands still, and the
@@ -94,6 +95,19 @@ bar fades one pane behind its links (`HeaderGlass`).
 `astro.config.mjs` sets `site` to `https://jaykungcl.github.io`. A user site is served from the
 root, so no `base` is needed. If the site moves to a project repository, add
 `base: '/<repository-name>'` there.
+
+## Share card
+
+`public/og.png` is the card social sites and chat apps show for a link to the site. It is a screenshot of
+`scripts/share-card/card.html`, taken by headless Chrome. After changing that page, or the name or role it
+prints, render it again:
+
+```sh
+npm run og
+```
+
+Its address, size and description live in `SHARE_IMAGE` in `src/modules/landing/locales.ts`, and
+`src/layouts/BaseLayout.astro` prints the tags. Sites cache the card, so a change can take a while to show.
 
 ## Constellation art
 
