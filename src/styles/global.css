@@ -66,10 +66,10 @@
 }
 
 /* NOTE: registered so the browser can animate them; an unregistered property only flips */
-@property --reveal-radius {
-  syntax: '<length>';
+@property --reveal-progress {
+  syntax: '<number>';
   inherits: false;
-  initial-value: 0px;
+  initial-value: 0;
 }
 
 @property --plate-reveal {
@@ -403,9 +403,13 @@
 /**
  * NOTE: the new theme spreads from a point as a crisp circle. The script sets where
  * it starts and a final radius just past the farthest corner. The curve never slows
- * to a stop, so the edge is still moving when it leaves the screen.
+ * to a stop, so the edge is still moving when it leaves the screen. The animation
+ * runs a plain number from 0 to 1 and the radius is worked out from it, because
+ * Firefox only flips a property whose keyframe value is another variable.
  */
 html[data-reveal]::view-transition-new(root) {
+  --reveal-radius: calc(var(--reveal-end) * var(--reveal-progress));
+
   mask-image: radial-gradient(
     circle at var(--reveal-x) var(--reveal-y),
     #000 calc(var(--reveal-radius) - 1px),
@@ -416,11 +420,11 @@ html[data-reveal]::view-transition-new(root) {
 
 @keyframes theme-reveal {
   from {
-    --reveal-radius: 0px;
+    --reveal-progress: 0;
   }
 
   to {
-    --reveal-radius: var(--reveal-end);
+    --reveal-progress: 1;
   }
 }
 
