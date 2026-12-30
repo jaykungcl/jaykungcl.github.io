@@ -1,7 +1,8 @@
+import ExternalLink from 'modules/landing/components/ExternalLink'
 import { ExperienceKind } from 'modules/landing/constants'
 
 import { ExperienceMarker } from './constants'
-import { Detail, ItemRoot, Marker, Organization, Period, Stem, StemTail, Summary, Title } from './styled'
+import { Detail, ItemRoot, LinkRow, Marker, Organization, Period, Stem, StemTail, Summary, Title } from './styled'
 import type { ExperienceItemProps } from './types'
 
 /**
@@ -11,6 +12,7 @@ import type { ExperienceItemProps } from './types'
  * @remarks
  * - It draws the line from its own star down to the next one. The last stop has no
  *   next star, so its line trails off in dashes.
+ * - An entry's `links` are printed under the summary, each opening in a new tab.
  *
  * @example States
  * ```tsx
@@ -22,6 +24,9 @@ import type { ExperienceItemProps } from './types'
  *
  * // education — a hollow star
  * <ExperienceItem entry={{ ...entry, kind: ExperienceKind.Education }} />
+ *
+ * // with certificates — links out under the summary
+ * <ExperienceItem entry={{ ...entry, links: [{ label: 'Certificate', href: 'https://example.com/c' }] }} />
  *
  * // the oldest stop — a dashed line below it
  * <ExperienceItem entry={entry} isLast />
@@ -40,6 +45,13 @@ const ExperienceItem = ({ entry, className, isLast }: ExperienceItemProps) => {
         <Organization>{entry.organization}</Organization>
         <Title>{entry.title}</Title>
         <Summary>{entry.summary}</Summary>
+        {entry.links && (
+          <LinkRow>
+            {entry.links.map((link) => (
+              <ExternalLink key={link.href} link={link} />
+            ))}
+          </LinkRow>
+        )}
       </Detail>
     </ItemRoot>
   )

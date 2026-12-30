@@ -36,7 +36,7 @@ export const SECTION_LINKS: SectionLink[] = [
 export const ABOUT: AboutContent = {
   statement: 'Doctor turned software engineer, working across the whole stack.',
   paragraphs: [
-    "I studied medicine at Siriraj and worked as a doctor, then realised that treating illness is only one of many ways to be useful, and changed direction. Harvard's CS50x was my ticket in. The rest came from courses, documentation, other engineers and real projects, and from finding that I love problems that demand hard, careful thinking.",
+    "After years of studying medicine at Siriraj and working as a doctor, I came to realise that treating people's illnesses is just one of many ways to contribute to society. What matters is living fully and doing what you love, in a way that leaves the world a little better. Harvard's CS50x was my ticket into computer science. It left me intrigued, and I set out to become a software engineer. I'm drawn to problems that demand intense critical thinking, and to challenging work that keeps teaching me something new.",
     "Since 2022 I've built learning platforms, hospital systems and payment flows, from the interface down to the data, cloud and network underneath. The domains keep changing; the part I enjoy stays the same: working out how the whole system fits together.",
   ],
   facts: [
@@ -82,11 +82,35 @@ export const EXPERIENCES: ExperienceEntry[] = [
     kind: ExperienceKind.Work,
   },
   {
+    period: '2021 – 2022',
+    organization: 'The move into software',
+    title: 'Harvard CS50 and Codecamp Thailand #10',
+    summary:
+      "CS50's Introduction to Computer Science (CS50x) and CS50's Web Programming with Python and JavaScript, taken online from Harvard, then Codecamp Thailand #10.",
+    kind: ExperienceKind.Education,
+    links: [
+      {
+        label: 'CS50x certificate',
+        href: 'https://certificates.cs50.io/3e4914e7-f933-4e6d-b5ec-0ebf371e7a19.pdf?size=letter',
+      },
+      {
+        label: 'CS50 Web certificate',
+        href: 'https://certificates.cs50.io/a80aea28-905b-4dcc-a871-85ce1252ded6.pdf?size=letter',
+      },
+    ],
+  },
+  {
+    period: '2019 – 2021',
+    organization: 'Prince of Songkla University',
+    title: 'Medical Doctor, Orthopedic Resident',
+    summary: 'Clinical work as a doctor and residency training in orthopedics.',
+    kind: ExperienceKind.Work,
+  },
+  {
     period: '2014 – 2019',
     organization: 'Mahidol University',
     title: 'Doctor of Medicine, First Class Honors',
-    summary:
-      'Faculty of Medicine Siriraj Hospital, followed by work as a doctor. Then CS50x and CS50 Web in 2021, and Codecamp Thailand #10, on the way into software.',
+    summary: 'Faculty of Medicine Siriraj Hospital.',
     kind: ExperienceKind.Education,
   },
 ]
@@ -104,6 +128,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'Tailwind CSS',
       'styled-components',
       'LINE LIFF and webviews',
+      'UX principles',
+      'Responsive design',
+      'Accessibility',
       'Web performance',
       'A/B testing',
       'Shared libraries',
@@ -112,7 +139,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     title: 'APIs and data',
     summary: 'Services that scale with the product, and data models that keep patient records sound.',
-    skills: ['Node.js', 'NestJS', 'Go', 'Python', 'GraphQL', 'REST', 'PostgreSQL', 'MySQL', 'Firebase'],
+    skills: ['Node.js', 'NestJS', 'Go', 'Python', 'GraphQL', 'REST', 'PostgreSQL', 'MySQL', 'Redis', 'Kafka', 'Firebase'],
   },
   {
     title: 'Cloud and delivery',
@@ -121,12 +148,15 @@ export const SKILL_GROUPS: SkillGroup[] = [
     skills: [
       'GCP',
       'AWS',
+      'Cloudflare',
       'Docker',
       'Kubernetes and Helm',
       'Pulumi',
       'Terraform',
       'GitLab CI',
       'GitHub Actions',
+      'CDN and caching',
+      'Observability',
       'Networking fundamentals',
     ],
   },
@@ -152,6 +182,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     skills: [
       'Agentic workflows',
       'Coding-agent tooling',
+      'Agent harness design',
       'LLM gateway design',
       'Model evaluation',
       'Transformer fundamentals',

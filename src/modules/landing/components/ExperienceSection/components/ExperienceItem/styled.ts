@@ -53,3 +53,8 @@ export const Summary = classed({
   tag: 'p',
   classes: 'mt-1.5 max-w-[60ch] leading-[1.65] text-pretty text-ink/80',
 })
+
+export const LinkRow = classed({
+  tag: 'div',
+  classes: 'flex flex-wrap gap-x-7 font-mono text-[13px] tracking-[0.08em] uppercase',
+})

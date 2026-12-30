@@ -74,15 +74,17 @@ export interface AboutContent {
 export interface ExperienceEntry {
   /** Date range as printed, such as `Apr 2025 – Present`. */
   period: string
-  /** Employer or school. */
+  /** Employer or school, or a name for the chapter where no single one fits. */
   organization: string
-  /** Job title or degree. */
+  /** Job title, degree or courses. */
   title: string
   summary: string
   /** Education is drawn as a hollow star, work as a filled one. */
   kind: ExperienceKind
   /** Marks a role held today, drawn as the brightest star. More than one entry can be current. */
   isCurrent?: boolean
+  /** Links out that back the entry up, such as certificates, printed under the summary. */
+  links?: LabelledLink[]
 }
 
 /**
@@ -97,9 +99,9 @@ export interface SkillGroup {
 }
 
 /**
- * A link out to another profile.
+ * A link out of the site and the words it is printed as.
  */
-export interface ContactLink {
+export interface LabelledLink {
   label: string
   href: string
 }
@@ -125,7 +127,7 @@ export interface ContactContent {
   /** The greeting above the address, a few words long. */
   invitation: string
   email: string
-  links: ContactLink[]
+  links: LabelledLink[]
   clock: ContactClock
 }
 

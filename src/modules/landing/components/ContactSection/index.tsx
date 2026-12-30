@@ -1,7 +1,7 @@
+import ExternalLink from 'modules/landing/components/ExternalLink'
 import FactItem from 'modules/landing/components/FactItem'
 import SectionShell from 'modules/landing/components/SectionShell'
 
-import ProfileLink from './components/ProfileLink'
 import { ContactBody, EmailLink, FactList, Invitation, ProfileRow } from './styled'
 import type { ContactSectionProps } from './types'
 import getMailHref from './utils/getMailHref'
@@ -34,7 +34,7 @@ const ContactSection = ({ link, contact, className, clock, discovery }: ContactS
       <EmailLink href={getMailHref(contact.email)}>{contact.email}</EmailLink>
       <ProfileRow>
         {contact.links.map((profile) => (
-          <ProfileLink key={profile.href} profile={profile} />
+          <ExternalLink key={profile.href} link={profile} />
         ))}
       </ProfileRow>
       {clock ? (
