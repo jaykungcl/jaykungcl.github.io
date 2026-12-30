@@ -11,3 +11,5 @@ export const NOT_PRESSED = 'false'
  * scroll, so its later moves stop scrolling the page.
  */
 export const HOLD_BEFORE_DRAG_MS = 0.18 * MS
+
+export const HOLDING_FINGER_COUNT = 1

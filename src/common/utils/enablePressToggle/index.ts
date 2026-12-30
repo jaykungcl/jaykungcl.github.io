@@ -1,6 +1,6 @@
 import { MOUSE_POINTER_TYPE } from 'common/constants'
 
-import { HOLD_BEFORE_DRAG_MS, NOT_PRESSED, PRESSED, TOGGLE_SELECTOR } from './constants'
+import { HOLD_BEFORE_DRAG_MS, HOLDING_FINGER_COUNT, NOT_PRESSED, PRESSED, TOGGLE_SELECTOR } from './constants'
 
 /**
  * Makes every button marked `data-toggle` report whether it is pressed, through
@@ -13,6 +13,7 @@ import { HOLD_BEFORE_DRAG_MS, NOT_PRESSED, PRESSED, TOGGLE_SELECTOR } from './co
  *   a touch does not flip it.
  * - A quick swipe that starts on the button still scrolls the page, and that ends the
  *   press. Once the finger has rested on it for a moment, its moves no longer scroll.
+ *   A second finger hands the touch back to the browser, so a pinch still zooms.
  * - The menu a long press opens is held back while the finger is down, because it
  *   would end the touch.
  * - Keeps no other state and draws nothing; what a pressed button looks like is up
@@ -51,8 +52,9 @@ export default function enablePressToggle(): void {
 
     const handleTouchMove = (event: TouchEvent): void => {
       const isHeld = fingerDownAt !== undefined && event.timeStamp - fingerDownAt >= HOLD_BEFORE_DRAG_MS
+      const isOneFinger = event.touches.length === HOLDING_FINGER_COUNT
 
-      if (isHeld && event.cancelable) {
+      if (isHeld && isOneFinger && event.cancelable) {
         event.preventDefault()
       }
     }

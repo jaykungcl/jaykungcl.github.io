@@ -45,7 +45,7 @@ export const ShellHead = classed({
 export const PlateSlot = classed({
   tag: 'div',
   classes:
-    'flex @max-[57rem]:justify-center @max-[57rem]:text-center sideways:sticky sideways:top-[calc(5rem+var(--safe-top))] sideways:col-start-2 sideways:row-span-3 sideways:row-start-1 sideways:w-[min(18rem,(100svh-9rem)*1.2,36cqw)] sideways:self-start',
+    'flex @max-[57rem]:justify-center @max-[57rem]:text-center sideways:sticky sideways:top-[calc(5rem+var(--safe-top))] sideways:col-start-2 sideways:row-span-3 sideways:row-start-1 sideways:w-[min(18rem,(100svh-10rem)*1.2,36cqw)] sideways:self-start',
 })
 
 export const ShellEyebrow = classed({

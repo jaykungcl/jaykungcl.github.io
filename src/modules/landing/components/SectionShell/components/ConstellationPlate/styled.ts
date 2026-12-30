@@ -64,7 +64,11 @@ export const PlateCaption = classed({
 
 export const PlateName = classed({ tag: 'span', classes: 'text-ink/75' })
 
+/**
+ * NOTE: one line, except on a screen held on its side, where the plate's column can be
+ * narrower than the text; unseen text that overflows still widens the page.
+ */
 export const PlateDetail = classed({
   tag: 'span',
-  classes: `whitespace-nowrap text-ink/60 opacity-0 transition-opacity duration-500 ${SHOWN}`,
+  classes: `whitespace-nowrap sideways:text-balance sideways:whitespace-normal text-ink/60 opacity-0 transition-opacity duration-500 ${SHOWN}`,
 })
